@@ -21,8 +21,12 @@ jobs:
       - name: Remove expired listings
         run: python scripts/prune_expired_jobs.py
       - name: Fetch latest SarkariResult RSS updates
+        id: sarkariresult_feed
         run: python scripts/update_sarkariresult_feed.py
         continue-on-error: true
+      - name: Report feed fetch status
+        if: steps.sarkariresult_feed.outcome == 'failure'
+        run: echo 'SarkariResult RSS fetch failed; the last successful feed is being kept.' >> "$GITHUB_STEP_SUMMARY"
       - name: Commit changes if needed
         run: |
           if git diff --quiet; then
