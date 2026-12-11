@@ -20,6 +20,9 @@ jobs:
           python-version: "3.x"
       - name: Remove expired listings
         run: python scripts/prune_expired_jobs.py
+      - name: Fetch latest SarkariResult RSS updates
+        run: python scripts/update_sarkariresult_feed.py
+        continue-on-error: true
       - name: Commit changes if needed
         run: |
           if git diff --quiet; then
@@ -28,6 +31,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add jobs.js
-          git commit -m "Remove expired job listings"
+          git add jobs.js sarkariresult-updates.js
+          git commit -m "Refresh daily job listings and SarkariResult feed"
           git push
