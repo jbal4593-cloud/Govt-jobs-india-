@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jbal4593-cloud.github.io/Govt-jobs-india-/sitemap.xml
