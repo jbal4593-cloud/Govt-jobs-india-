@@ -4,6 +4,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from html import unescape
 from pathlib import Path
+from urllib.parse import urlparse
 
 FEED_URL = "https://www.sarkariresult.com/feed_rss.xml"
 OUTPUT = Path("sarkariresult-updates.js")
@@ -29,7 +30,7 @@ for item in root.findall(".//item")[:30]:
 
     # Keep only links back to SarkariResult itself; official application links
     # are checked separately before any item is promoted to a full job card.
-    if title and link.startswith("https://www.sarkariresult.com/"):
+    if title and urlparse(link).scheme == "https" and urlparse(link).hostname in {"sarkariresult.com", "www.sarkariresult.com"}:
         items.append({
             "title": title[:180],
             "url": link,
